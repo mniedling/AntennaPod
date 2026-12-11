@@ -1084,6 +1084,21 @@ public class PodDBAdapter {
                 + ")"
                 + " ORDER BY Queue.ID"
                 + " LIMIT 1";
+        if (UserPreferences.isStayInPodcast()) {
+            final String sameFeed = TABLE_NAME_FEED_ITEMS + "." + KEY_FEED + " = " + item.getFeedId();
+            final String afterCurrent = "Queue.ID > (SELECT Queue.ID FROM Queue WHERE Queue.FeedItem = "
+                    + item.getId() + ")";
+            final String stayInPodcastQuery = "SELECT " + KEYS_FEED_ITEM_WITHOUT_DESCRIPTION + ", " + KEYS_FEED_MEDIA
+                    + " FROM " + TABLE_NAME_QUEUE
+                    + " INNER JOIN " + TABLE_NAME_FEED_ITEMS
+                    + " ON " + SELECT_KEY_ITEM_ID + " = " + TABLE_NAME_QUEUE + "." + KEY_FEEDITEM
+                    + JOIN_FEED_ITEM_AND_MEDIA
+                    + " WHERE Queue.FeedItem != " + item.getId()
+                    + " AND (" + afterCurrent + " OR " + sameFeed + ")"
+                    + " ORDER BY (" + sameFeed + ") DESC, (" + afterCurrent + ") DESC, Queue.ID"
+                    + " LIMIT 1";
+            return db.rawQuery(stayInPodcastQuery, null);
+        }
         return db.rawQuery(query, null);
     }
 

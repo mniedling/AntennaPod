@@ -513,6 +513,8 @@
     <string name="feed_every_24_hours">Every day</string>
     <string name="feed_every_72_hours">Every 3 days</string>
     <string name="pref_followQueue_title">Continuous playback</string>
+    <string name="pref_stay_in_podcast_title">Stay in podcast</string>
+    <string name="pref_stay_in_podcast_sum">When playback completes, prefer the next queued episode of the same podcast</string>
     <string name="pref_pauseOnHeadsetDisconnect_title">Headphones or Bluetooth disconnect</string>
     <string name="pref_unpauseOnHeadsetReconnect_title">Headphones reconnect</string>
     <string name="pref_unpauseOnBluetoothReconnect_title">Bluetooth reconnect</string>
